@@ -888,6 +888,38 @@ hr {
   padding-top: 0;
 }
 
+.portfolio-background-journey {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(180deg, rgba(157, 230, 218, 0.035), transparent 18rem),
+    linear-gradient(180deg, #0a1522 0%, #0b1828 100%);
+}
+
+.portfolio-background-journey::before,
+.portfolio-background-journey::after {
+  content: '';
+  position: absolute;
+  left: max(1.25rem, calc((100% - 1140px) / 2));
+  width: 1px;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(157, 230, 218, 0.3), transparent);
+}
+
+.portfolio-background-journey::before {
+  top: 0;
+  height: 9rem;
+}
+
+.portfolio-background-journey::after {
+  bottom: 0;
+  height: 9rem;
+}
+
+.portfolio-page section[id] {
+  scroll-margin-top: 92px;
+}
+
 .portfolio-section {
   position: relative;
   padding: 110px 0;

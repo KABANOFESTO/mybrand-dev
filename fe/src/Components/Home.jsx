@@ -11,12 +11,14 @@ const Home = () => {
     return (
         <main className="portfolio-page">
             <Banner />
-            <About />
-            <Services />
-            <AiTools />
             <Achievement />
-            <Experience />
-            <Certificates />
+            <div className="portfolio-background-journey" id="background">
+                <About />
+                <Services />
+                <AiTools />
+                <Experience />
+                <Certificates />
+            </div>
             <Contact />
         </main>
     );

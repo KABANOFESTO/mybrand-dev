@@ -3,12 +3,9 @@ import logo from '../assets/images/ninja.png';
 import { Link as ScrollLink } from 'react-scroll';
 
 const navItems = [
-    { label: 'About', target: 'about' },
-    { label: 'Services', target: 'service' },
-    { label: 'AI Tools', target: 'ai-tools' },
     { label: 'Projects', target: 'achievement' },
+    { label: 'About', target: 'about' },
     { label: 'Experience', target: 'experience' },
-    { label: 'Certificates', target: 'certificates' },
     { label: 'Contact', target: 'contact' },
 ];
 
