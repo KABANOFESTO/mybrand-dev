@@ -66,7 +66,7 @@ const OwnerNavbar = ({ activeItem, onMenuToggle, sidebarOpen }) => {
     return (
         <header
             ref={topbarRef}
-            className="sticky top-0 z-30 border-b border-[#262a38] bg-[#10121a]/95 backdrop-blur supports-[backdrop-filter]:bg-[#10121a]/85"
+            className="dashboard-topbar sticky top-0 z-30 border-b border-[#262a38] bg-[#10121a]/95 backdrop-blur supports-[backdrop-filter]:bg-[#10121a]/85"
         >
             <div className="flex items-center justify-between gap-3 px-4 py-3 lg:px-6">
                 {/* menu toggle + page identity */}

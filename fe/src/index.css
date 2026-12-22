@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" important;
 
 /* Reset some basic elements for consistency across browsers */
 * {
@@ -886,6 +886,87 @@ hr {
 
 .content-dashboard {
   padding-top: 0;
+}
+
+/* Shared dashboard navigation shell */
+.dashboard-shell {
+  background: #171918;
+  color: #f2f4f3;
+}
+
+.dashboard-sidebar-panel {
+  visibility: hidden;
+  transform: translateX(-100%);
+  border-right: 1px solid #292c2a;
+  background: #0f1110;
+  color: #f2f4f3;
+}
+
+.dashboard-sidebar-panel.is-open {
+  visibility: visible;
+  transform: translateX(0);
+}
+
+.dashboard-sidebar-panel nav {
+  padding: 1rem 0.75rem;
+  background: transparent;
+  box-shadow: none;
+}
+
+.dashboard-nav-item {
+  border-left-color: transparent;
+  border-radius: 0.65rem;
+  color: #929694;
+}
+
+.dashboard-nav-item:hover {
+  color: #f2f4f3;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.dashboard-nav-item.is-active {
+  border-left-color: transparent;
+  background: #1c1f1e;
+  color: #f6f8f7;
+}
+
+.dashboard-topbar {
+  border-color: #292c2a;
+  background: rgba(15, 17, 16, 0.96);
+}
+
+@media (min-width: 64rem) {
+  .dashboard-sidebar-panel {
+    position: sticky;
+    top: 0;
+    width: 264px;
+    max-width: none;
+    height: 100vh;
+    visibility: visible !important;
+    transform: translateX(0);
+  }
+}
+
+.owner-sidebar-panel {
+  visibility: hidden;
+  transform: translateX(-100%);
+}
+
+.owner-sidebar-panel.is-open {
+  visibility: visible;
+  transform: translateX(0);
+}
+
+@media (min-width: 64rem) {
+  .owner-sidebar-panel {
+    position: sticky;
+    top: 0;
+    width: 264px;
+    max-width: none;
+    height: 100vh;
+    visibility: visible !important;
+    transform: translateX(0);
+  }
 }
 
 .portfolio-background-journey {
