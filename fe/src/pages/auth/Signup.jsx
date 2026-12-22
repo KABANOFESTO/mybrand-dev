@@ -267,10 +267,6 @@ function SignupPage() {
             {loading ? "Creating account..." : "Sign Up"}
           </button>
         </form>
-
-        <p className="terms-note">
-          By creating an account, you agree to our <a href="#terms">Terms of Service</a> and <a href="#privacy">Privacy Policy</a>.
-        </p>
       </div>
     </section>
   );

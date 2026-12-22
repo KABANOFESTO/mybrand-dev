@@ -17,6 +17,6 @@ const RecruiterLayout = () => {
     const location = useLocation(); const [sidebarOpen, setSidebarOpen] = useState(false);
     const activeItem = useMemo(() => recruiterMenu.find((item) => location.pathname.startsWith(item.path)) || recruiterMenu[0], [location.pathname]);
     if (location.pathname === '/recruiter' || location.pathname === '/recruiter/') return <Navigate to="/recruiter/overview" replace />;
-    return <div className="flex min-h-screen bg-[#10121a]"><RecruiterSidebar items={recruiterMenu} isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} /><div className="flex min-w-0 flex-1 flex-col"><RecruiterNavbar activeItem={activeItem} sidebarOpen={sidebarOpen} onMenuToggle={() => setSidebarOpen((value) => !value)} /><main className="flex-1 px-4 py-4 text-[#f0eeff] sm:px-6 lg:px-8 lg:py-5"><Outlet /></main></div></div>;
+    return <div className="dashboard-shell flex min-h-screen bg-[#101211]"><RecruiterSidebar items={recruiterMenu} isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} /><div className="flex min-w-0 flex-1 flex-col"><RecruiterNavbar activeItem={activeItem} sidebarOpen={sidebarOpen} onMenuToggle={() => setSidebarOpen((value) => !value)} /><main className="flex-1 px-4 py-4 text-[#f0eeff] sm:px-6 lg:px-8 lg:py-5"><Outlet /></main></div></div>;
 };
 export default RecruiterLayout;

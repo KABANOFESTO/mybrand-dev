@@ -78,7 +78,7 @@ const VisitorLayout = () => {
 	);
 
 	return (
-		<div className="flex min-h-screen bg-[#10121a]">
+		<div className="dashboard-shell flex min-h-screen bg-[#101211]">
 			<VisitorSidebar items={visitorMenu} isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 			<div className="flex min-w-0 flex-1 flex-col">
 				<VisitorNavbar

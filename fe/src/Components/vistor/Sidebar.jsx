@@ -17,11 +17,10 @@ const VisitorSidebar = ({ items, isOpen, onClose }) => {
 
             <aside
                 id="visitor-sidebar"
-                className={`fixed inset-y-0 left-0 z-50 flex w-[84vw] max-w-[280px] flex-col
-          bg-[#10121a] border-r border-[#262a38] font-sans
-          transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]
-          lg:sticky lg:top-0 lg:h-screen lg:w-[272px] lg:translate-x-0
-          ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}
+                className={`dashboard-sidebar-panel fixed inset-y-0 left-0 z-50 flex h-dvh w-[86vw] max-w-[300px] flex-col
+          border-r border-[#262a38] bg-[#101211] font-sans
+          transition-[transform,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]
+          lg:sticky lg:top-0 lg:h-screen lg:w-[264px] lg:max-w-none ${isOpen ? 'is-open' : ''}`}
             >
                 <div className="flex min-h-0 flex-1 flex-col">
                     <div className="border-b border-white/[0.06] px-5 pb-4 pt-6">
@@ -61,13 +60,13 @@ const VisitorSidebar = ({ items, isOpen, onClose }) => {
                             >
                                 {({ isActive }) => (
                                     <span
-                                        className={`flex items-center gap-2.5 rounded-lg border-l-2 py-2.5 pl-5 pr-2.5
+                                        className={`dashboard-nav-item flex items-center gap-2.5 rounded-lg border-l-2 py-2.5 pl-5 pr-2.5
                       text-sm font-medium transition-colors duration-150
                       focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f2b84b]
                       ${isActive
                                                 ? 'border-l-[#f2b84b] bg-[#f2b84b]/10 text-[#e7e9f2]'
                                                 : 'border-l-transparent text-[#8b91a6] hover:bg-[#1b1e29] hover:text-[#e7e9f2]'
-                                            }`}
+                                            } ${isActive ? 'is-active' : ''}`}
                                     >
                                         <span
                                             aria-hidden="true"
