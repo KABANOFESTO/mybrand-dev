@@ -96,7 +96,7 @@ const OwnerNavbar = ({ activeItem, onMenuToggle, sidebarOpen }) => {
                     </button>
 
                     <div className="min-w-0">
-                        <p className="mb-0.5 truncate font-mono text-[11px] text-[#565c70]">owner/{pageSlug}</p>
+                        <p className="mb-0.5 truncate font-mono text-[11px] text-[#565c70]">visitor/{pageSlug}</p>
                         <h2 className="truncate text-[15px] font-semibold text-[#e7e9f2] sm:text-[17px]" title={pageTitle}>
                             {pageTitle}
                         </h2>

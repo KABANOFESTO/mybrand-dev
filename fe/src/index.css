@@ -23,7 +23,7 @@ html {
 
 /* navbar  */
 
-nav {
+.portfolio-navbar {
   background-color: #000;
   box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
   padding: 25px 0;
@@ -937,28 +937,6 @@ hr {
 
 @media (min-width: 64rem) {
   .dashboard-sidebar-panel {
-    position: sticky;
-    top: 0;
-    width: 264px;
-    max-width: none;
-    height: 100vh;
-    visibility: visible !important;
-    transform: translateX(0);
-  }
-}
-
-.owner-sidebar-panel {
-  visibility: hidden;
-  transform: translateX(-100%);
-}
-
-.owner-sidebar-panel.is-open {
-  visibility: visible;
-  transform: translateX(0);
-}
-
-@media (min-width: 64rem) {
-  .owner-sidebar-panel {
     position: sticky;
     top: 0;
     width: 264px;

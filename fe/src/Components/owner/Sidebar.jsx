@@ -71,7 +71,7 @@ const OwnerSidebar = ({ items, isOpen, onClose, onLogout }) => {
 
       <aside
         id="owner-sidebar"
-        className={`dashboard-sidebar-panel owner-sidebar-panel fixed inset-y-0 left-0 z-50 flex h-dvh w-[86vw] max-w-[300px] flex-col
+        className={`dashboard-sidebar-panel fixed inset-y-0 left-0 z-50 flex h-dvh w-[86vw] max-w-[300px] flex-col
           bg-[#101211] text-white shadow-2xl lg:shadow-none font-sans
           transition-[transform,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]
           lg:sticky lg:top-0 lg:h-screen lg:w-[264px] lg:max-w-none ${isOpen ? 'is-open' : ''}`}
