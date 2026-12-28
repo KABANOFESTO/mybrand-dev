@@ -5079,3 +5079,52 @@ html[data-theme="dark"] .portfolio-theme-toggle:hover {
     padding: 1rem 0 1.5rem;
   }
 }
+
+/* Homepage carousel controls follow the current portfolio theme. */
+html[data-theme="light"] .portfolio-page :is(
+  .project-slider-arrow,
+  .services-carousel-arrow,
+  .ai-tools-carousel-arrow,
+  .certificates-carousel-arrow,
+  .experience-page-arrow
+) {
+  border-color: #cbd7cf;
+  background: #fff;
+  color: #2d4937;
+  box-shadow: 0 8px 22px rgba(35, 58, 42, .08);
+}
+html[data-theme="light"] .portfolio-page :is(
+  .project-slider-arrow,
+  .services-carousel-arrow,
+  .ai-tools-carousel-arrow,
+  .certificates-carousel-arrow,
+  .experience-page-arrow
+):hover {
+  border-color: #9fbea9;
+  background: #edf4ef;
+  color: #1f613b;
+}
+html[data-theme="light"] .portfolio-page :is(
+  .project-dot,
+  .services-carousel-dot,
+  .ai-tools-carousel-dot,
+  .certificates-carousel-dot,
+  .experience-page-dot
+) { background: #c8d2cb; }
+html[data-theme="light"] .portfolio-page .project-dot.active,
+html[data-theme="light"] .portfolio-page .services-carousel-dot.active,
+html[data-theme="light"] .portfolio-page .ai-tools-carousel-dot.active,
+html[data-theme="light"] .portfolio-page .certificates-carousel-dot.active,
+html[data-theme="light"] .portfolio-page .experience-page-dot.active { background: #347653; }
+html[data-theme="light"] .portfolio-page :is(
+  .project-slider-arrow,
+  .services-carousel-arrow,
+  .ai-tools-carousel-arrow,
+  .certificates-carousel-arrow,
+  .experience-page-arrow,
+  .project-dot,
+  .services-carousel-dot,
+  .ai-tools-carousel-dot,
+  .certificates-carousel-dot,
+  .experience-page-dot
+):focus-visible { outline: 3px solid #79a98a; outline-offset: 3px; }
