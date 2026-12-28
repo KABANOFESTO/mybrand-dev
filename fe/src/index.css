@@ -28,11 +28,6 @@ html[data-theme="light"] .dashboard-shell main :is(h1, h2, h3, h4, p, label, str
 html[data-theme="light"] .dashboard-shell main input,
 html[data-theme="light"] .dashboard-shell main textarea,
 html[data-theme="light"] .dashboard-shell main select { background: #fff !important; border-color: #ccd6cf !important; color: #202722 !important; }
-html[data-theme="light"] .dashboard-sidebar-panel > div,
-html[data-theme="light"] .dashboard-sidebar-panel nav { background-color: #fff !important; }
-html[data-theme="light"] .dashboard-topbar button,
-html[data-theme="light"] .dashboard-topbar input { background-color: #f5f7f6 !important; border-color: #d9e1dc !important; color: #34443a !important; }
-html[data-theme="light"] .dashboard-topbar :is(p, h1, h2, span, kbd) { color: #34443a !important; }
 html[data-theme="light"] .owner-dashboard-shell { background: linear-gradient(180deg, #f7f9f8, #edf1ef) !important; }
 html[data-theme="light"] .owner-dashboard-shell::before { opacity: .035; }
 html[data-theme="light"] .owner-page-hero,
@@ -767,16 +762,7 @@ html[data-theme="light"] .portfolio-page h1, html[data-theme="light"] .portfolio
 html[data-theme="light"] .portfolio-page a:not(.btn) { color: #245d46; }
 html[data-theme="light"] .portfolio-page .section-eyebrow { color: #35634d; background: #e5eee9; border-color: #d3e2d9; }
 html[data-theme="light"] .dashboard-shell { background: #f1f4f2 !important; color: #202722 !important; }
-html[data-theme="light"] .dashboard-sidebar-panel { background: #fff !important; color: #202722 !important; border-color: #dce3df !important; }
-html[data-theme="light"] .dashboard-nav-item { color: #5c6961 !important; }
-html[data-theme="light"] .dashboard-nav-item:hover, html[data-theme="light"] .dashboard-nav-item.is-active { background: #e8efeb !important; color: #1c3327 !important; }
-html[data-theme="light"] .dashboard-topbar { background: rgba(255,255,255,.96) !important; border-color: #dce3df !important; color: #202722 !important; }
 html[data-theme="light"] .owner-dashboard-shell { background: #f1f4f2 !important; color: #202722 !important; }
-html[data-theme="light"] .owner-sidebar { background: #fff !important; color: #202722 !important; border-color: #dce3df !important; }
-html[data-theme="light"] .owner-sidebar a, html[data-theme="light"] .owner-sidebar button { color: #435149 !important; }
-html[data-theme="light"] .owner-sidebar a:hover, html[data-theme="light"] .owner-sidebar a.active { background: #e9f0ec !important; color: #183727 !important; }
-html[data-theme="light"] .owner-topbar, html[data-theme="light"] .owner-topbar-unified { background: rgba(255,255,255,.97) !important; border-color: #dce3df !important; color: #202722 !important; }
-html[data-theme="light"] .owner-topbar h2, html[data-theme="light"] .owner-topbar span { color: #26332b !important; }
 html[data-theme="light"] .owner-dashboard-content { color: #202722 !important; }
 html[data-theme="light"] .login-page { --auth-bg: #f1f4f7; --auth-card: rgba(255,255,255,.96); --auth-border: rgba(31,45,56,.13); --auth-text: #17212b; --auth-body: #485765; --auth-muted: #657482; --auth-dim: #a8b3bd; --auth-input: #f6f8fa; }
 html[data-theme="light"] .login-page::before { opacity: .24; }
@@ -811,30 +797,6 @@ html[data-theme="light"] .about-panel, html[data-theme="light"] .contact-panel, 
 html[data-theme="light"] .about-panel p, html[data-theme="light"] .service-card p, html[data-theme="light"] .project-content-card p { color: #4b5b51 !important; }
 html[data-theme="light"] .about-strength-card { background: #edf4ef !important; color: #293a30 !important; }
 html[data-theme="light"] .footerlist { color: #35463b !important; }
-
-/* Dashboard navigation needs its own contrast rules because Tailwind utilities
-   on its children set explicit foreground and surface colors. */
-html[data-theme="light"] .dashboard-sidebar-panel,
-html[data-theme="light"] .dashboard-sidebar-panel > div,
-html[data-theme="light"] .dashboard-sidebar-panel nav,
-html[data-theme="light"] .dashboard-sidebar-panel nav section,
-html[data-theme="light"] .dashboard-sidebar-panel nav > p,
-html[data-theme="light"] .dashboard-sidebar-panel > div:last-child { color: #26332b !important; }
-html[data-theme="light"] .dashboard-sidebar-panel .dashboard-nav-item,
-html[data-theme="light"] .dashboard-sidebar-panel .dashboard-nav-item > span:last-child,
-html[data-theme="light"] .dashboard-sidebar-panel .dashboard-nav-item > i { color: #435149 !important; }
-html[data-theme="light"] .dashboard-sidebar-panel .dashboard-nav-item.is-active,
-html[data-theme="light"] .dashboard-sidebar-panel .dashboard-nav-item.is-active > span:last-child { background-color: #e8efeb !important; color: #183727 !important; }
-html[data-theme="light"] .dashboard-sidebar-panel button:not(.dashboard-nav-item) { color: #34443a !important; }
-html[data-theme="light"] .dashboard-sidebar-panel button:hover { background-color: #edf3ef !important; }
-html[data-theme="light"] .dashboard-topbar { background: rgba(255,255,255,.98) !important; border-color: #dce3df !important; color: #26332b !important; }
-html[data-theme="light"] .dashboard-topbar :is(p, h1, h2, h3, strong, span, kbd, label) { color: #34443a !important; }
-html[data-theme="light"] .dashboard-topbar button,
-html[data-theme="light"] .dashboard-topbar label,
-html[data-theme="light"] .dashboard-topbar [role="dialog"] { background: #fff !important; border-color: #d9e1dc !important; color: #34443a !important; }
-html[data-theme="light"] .dashboard-topbar input { background: transparent !important; color: #202722 !important; }
-html[data-theme="light"] .dashboard-topbar [role="dialog"] :is(p, h1, h2, h3, h4, strong, span, button) { color: #34443a !important; }
-html[data-theme="light"] .dashboard-topbar button:hover { background-color: #edf3ef !important; }
 
 @media (max-width: 767px) {
 
