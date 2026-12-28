@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import OwnerNavbar from '../../Components/owner/Navbar';
 import OwnerSidebar from '../../Components/owner/Sidebar';
+import { useLogout } from '../../hooks/useLogout';
 
 export const ownerMenu = [
     {
@@ -142,6 +143,7 @@ export const ownerMenu = [
 const OwnerLayout = () => {
     const location = useLocation();
     const [sidebarOpen, setSidebarOpen] = useState(false);
+    const { logout, loggingOut } = useLogout();
 
     const activeItem = useMemo(() => {
         return ownerMenu.find((item) => location.pathname.startsWith(item.path)) || ownerMenu[0];
@@ -153,7 +155,7 @@ const OwnerLayout = () => {
 
     return (
         <div className="dashboard-shell flex min-h-screen bg-[#101211]">
-            <OwnerSidebar items={ownerMenu} isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+            <OwnerSidebar items={ownerMenu} isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} onLogout={logout} loggingOut={loggingOut} />
 
             <div className="flex min-w-0 flex-1 flex-col">
                 <OwnerNavbar

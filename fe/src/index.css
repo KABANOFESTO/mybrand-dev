@@ -7,6 +7,87 @@
   box-sizing: border-box;
 }
 
+/* Keep the selected theme across every route and dashboard surface. */
+html[data-theme="light"],
+html[data-theme="light"] body,
+html[data-theme="light"] #root,
+html[data-theme="light"] .App {
+  min-height: 100%;
+  background: #f4f6f5 !important;
+  color: #202722 !important;
+}
+html[data-theme="light"] .portfolio-navbar { background: rgba(255,255,255,.96) !important; box-shadow: 0 8px 24px rgba(28,44,34,.08) !important; }
+html[data-theme="light"] .portfolio-navbar a, html[data-theme="light"] .portfolio-navbar .navbar-brand { color: #202722 !important; }
+html[data-theme="light"] .portfolio-navbar .nav-btn-connect { background: #202722 !important; color: #fff !important; }
+html[data-theme="light"] .portfolio-page section[id] { background-color: transparent; }
+html[data-theme="light"] .dashboard-shell,
+html[data-theme="light"] .dashboard-shell > div,
+html[data-theme="light"] .dashboard-shell main { background-color: #f1f4f2 !important; color: #202722 !important; }
+html[data-theme="light"] .dashboard-shell main :is(section, article, form)[class*="bg-[#"] { background: #fff !important; border-color: #dce3df !important; box-shadow: 0 12px 32px rgba(30,48,38,.06) !important; }
+html[data-theme="light"] .dashboard-shell main :is(h1, h2, h3, h4, p, label, strong, small) { color: #26332b !important; }
+html[data-theme="light"] .dashboard-shell main input,
+html[data-theme="light"] .dashboard-shell main textarea,
+html[data-theme="light"] .dashboard-shell main select { background: #fff !important; border-color: #ccd6cf !important; color: #202722 !important; }
+html[data-theme="light"] .dashboard-sidebar-panel > div,
+html[data-theme="light"] .dashboard-sidebar-panel nav { background-color: #fff !important; }
+html[data-theme="light"] .dashboard-topbar button,
+html[data-theme="light"] .dashboard-topbar input { background-color: #f5f7f6 !important; border-color: #d9e1dc !important; color: #34443a !important; }
+html[data-theme="light"] .dashboard-topbar :is(p, h1, h2, span, kbd) { color: #34443a !important; }
+html[data-theme="light"] .owner-dashboard-shell { background: linear-gradient(180deg, #f7f9f8, #edf1ef) !important; }
+html[data-theme="light"] .owner-dashboard-shell::before { opacity: .035; }
+html[data-theme="light"] .owner-page-hero,
+html[data-theme="light"] .owner-simple-card,
+html[data-theme="light"] .owner-simple-panel,
+html[data-theme="light"] .owner-panel,
+html[data-theme="light"] .owner-stat-card,
+html[data-theme="light"] .owner-highlight-card,
+html[data-theme="light"] .owner-activity-card,
+html[data-theme="light"] .owner-project-card,
+html[data-theme="light"] .owner-certificate-card,
+html[data-theme="light"] .owner-insight-card,
+html[data-theme="light"] .owner-earnings-card,
+html[data-theme="light"] .owner-table-card,
+html[data-theme="light"] .owner-profile-card,
+html[data-theme="light"] .owner-settings-card { background: #fff !important; border-color: #dce3df !important; box-shadow: 0 12px 32px rgba(30,48,38,.06) !important; color: #26332b !important; }
+html[data-theme="light"] .owner-dashboard-content :is(h1, h2, h3, h4, p, span, strong, small, label) { color: #34443a !important; }
+html[data-theme="light"] .owner-dashboard-content input,
+html[data-theme="light"] .owner-dashboard-content textarea,
+html[data-theme="light"] .owner-dashboard-content select { background: #fff !important; border-color: #ccd6cf !important; color: #202722 !important; }
+html[data-theme="light"] .owner-sidebar > div { border-color: #e0e6e2 !important; }
+html[data-theme="light"] .login-page { background-color: #f1f4f7 !important; }
+html[data-theme="dark"],
+html[data-theme="dark"] body,
+html[data-theme="dark"] #root,
+html[data-theme="dark"] .App { min-height: 100%; background: #090b0a !important; color: #f0f3f1 !important; }
+html[data-theme="dark"] .portfolio-navbar,
+html[data-theme="dark"] .portfolio-page,
+html[data-theme="dark"] .portfolio-page section[id],
+html[data-theme="dark"] .portfolio-background-journey,
+html[data-theme="dark"] .hero-section { background: #0b0d0c !important; }
+html[data-theme="dark"] .dashboard-shell,
+html[data-theme="dark"] .dashboard-shell > div,
+html[data-theme="dark"] .dashboard-shell main,
+html[data-theme="dark"] .owner-dashboard-shell { background: #0d0f0e !important; color: #f0f3f1 !important; }
+html[data-theme="dark"] .dashboard-sidebar-panel,
+html[data-theme="dark"] .dashboard-sidebar-panel > div,
+html[data-theme="dark"] .dashboard-sidebar-panel nav,
+html[data-theme="dark"] .dashboard-topbar { background-color: #101211 !important; color: #f0f3f1 !important; }
+html[data-theme="dark"] .dashboard-shell main :is(section, article, form)[class*="bg-[#"] { background: #171a18 !important; border-color: #303532 !important; }
+html[data-theme="dark"] .owner-page-hero,
+html[data-theme="dark"] .owner-simple-card,
+html[data-theme="dark"] .owner-simple-panel,
+html[data-theme="dark"] .owner-panel,
+html[data-theme="dark"] .owner-stat-card,
+html[data-theme="dark"] .owner-highlight-card,
+html[data-theme="dark"] .owner-activity-card,
+html[data-theme="dark"] .owner-project-card,
+html[data-theme="dark"] .owner-certificate-card,
+html[data-theme="dark"] .owner-insight-card,
+html[data-theme="dark"] .owner-earnings-card,
+html[data-theme="dark"] .owner-table-card,
+html[data-theme="dark"] .owner-profile-card,
+html[data-theme="dark"] .owner-settings-card { background: #171a18 !important; border-color: #303532 !important; }
+
 body {
   font-family: 'Arial', sans-serif;
   background-color: #000;
@@ -612,6 +693,148 @@ html {
   }
 
 }
+
+/* Settings */
+.settings-page {
+  width: min(100%, 1020px);
+  margin: 0 auto;
+  padding: 2rem clamp(1rem, 3vw, 2.5rem) 4rem;
+  color: #f0f3f1;
+}
+.settings-page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.settings-page-heading h1 { margin: .2rem 0 .45rem; font-size: clamp(1.8rem, 4vw, 2.5rem); color: inherit; }
+.settings-page-heading p { color: #a7afaa; margin: 0; }
+.settings-account-pill { padding: .5rem .8rem; border: 1px solid #343a36; border-radius: 999px; color: #c3cbc6; font-size: .8rem; text-transform: capitalize; }
+.settings-card { margin: 1rem 0; padding: clamp(1.15rem, 3vw, 1.7rem); border: 1px solid #303633; border-radius: 18px; background: #171b19; box-shadow: 0 16px 40px rgba(0,0,0,.12); }
+.settings-card-heading { display: flex; align-items: center; gap: .9rem; margin-bottom: 1.35rem; }
+.settings-heading-icon { display: grid; place-items: center; flex: 0 0 42px; height: 42px; border: 1px solid #3b433e; border-radius: 13px; background: #222825; color: #a8dfc5; font-size: 1.1rem; }
+.settings-card-heading h2 { margin: 0 0 .25rem; color: inherit; font-size: 1.1rem; }
+.settings-card-heading p, .settings-help { margin: 0; color: #9da7a1; font-size: .88rem; line-height: 1.55; }
+.settings-theme-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+.settings-theme-choice { display: flex; align-items: center; gap: .9rem; min-width: 0; padding: .9rem; color: inherit; text-align: left; border: 1px solid #343b37; border-radius: 14px; background: #1c211e; cursor: pointer; }
+.settings-theme-choice.is-selected { border-color: #83cbaa; box-shadow: 0 0 0 2px rgba(131,203,170,.12); }
+.settings-theme-preview { display: grid; place-items: center; width: 48px; height: 48px; flex: 0 0 48px; border-radius: 12px; font-size: 1.15rem; }
+.settings-theme-preview.light { background: #f4f6f4; color: #18201c; }
+.settings-theme-preview.dark { background: #111412; color: #edf3ef; border: 1px solid #343b37; }
+.settings-theme-copy { display: grid; gap: .2rem; min-width: 0; }
+.settings-theme-copy small { color: #9da7a1; line-height: 1.4; }
+.settings-theme-check { margin-left: auto; color: #9da7a1; }
+.settings-theme-choice.is-selected .settings-theme-check { color: #83cbaa; }
+.settings-account-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+.settings-account-grid > div { display: grid; gap: .35rem; padding: .9rem; border-radius: 12px; background: #1d221f; }
+.settings-account-grid span, .settings-field > span { color: #aab3ad; font-size: .82rem; }
+.settings-account-grid strong { overflow-wrap: anywhere; color: #f1f4f2; font-size: .95rem; font-weight: 600; }
+.settings-help { margin-top: .9rem; }
+.settings-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.settings-field { display: grid; align-content: start; gap: .45rem; min-width: 0; }
+.settings-field-wide { grid-column: 1 / -1; }
+.settings-field input, .settings-field textarea { width: 100%; min-width: 0; padding: .8rem .9rem; border: 1px solid #39413c; border-radius: 10px; outline: none; background: #111513; color: #f1f4f2; font: inherit; font-size: .9rem; }
+.settings-field textarea { resize: vertical; }
+.settings-field input:focus, .settings-field textarea:focus { border-color: #86cbaa; box-shadow: 0 0 0 3px rgba(134,203,170,.12); }
+.settings-field input::placeholder, .settings-field textarea::placeholder { color: #737e77; }
+.settings-field small { color: #87928b; text-align: right; }
+.settings-form-actions { display: flex; align-items: center; justify-content: flex-end; gap: 1rem; margin-top: 1.15rem; }
+.settings-inline-message { flex: 1; margin: 0; color: #a8dfc5; font-size: .88rem; }
+.settings-primary-button, .settings-secondary-button { display: inline-flex; justify-content: center; align-items: center; min-height: 42px; padding: .65rem 1rem; border-radius: 10px; font: inherit; font-size: .85rem; font-weight: 600; text-decoration: none; cursor: pointer; }
+.settings-primary-button { border: 1px solid #a4dec1; background: #a4dec1; color: #102018; }
+.settings-secondary-button { border: 1px solid #3b433e; background: #222825; color: #edf2ef; }
+.settings-primary-button:disabled, .settings-secondary-button:disabled { opacity: .5; cursor: not-allowed; }
+.settings-alert { margin: 0 0 1rem; padding: .85rem 1rem; border: 1px solid #39413c; border-radius: 11px; font-size: .88rem; line-height: 1.5; }
+.settings-alert-error { border-color: #743d3d; background: #2b1c1c; color: #ffc5c5; }
+.settings-alert-note { border-color: #66562d; background: #282316; color: #ebd9a5; }
+.settings-provider-list { display: grid; gap: .75rem; }
+.settings-provider-row { display: flex; align-items: center; gap: .8rem; padding: .75rem; border: 1px solid #303733; border-radius: 12px; }
+.settings-provider-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: #f5f5f5; color: #202020; font-size: 1.1rem; }
+.settings-provider-icon.facebook { background: #1877f2; color: #fff; }
+.settings-provider-copy { display: grid; gap: .2rem; flex: 1; }
+.settings-provider-copy small { color: #9da7a1; }
+.settings-status { padding: 2rem 0; color: #aab3ad; }
+
+/* Global white theme: portfolio, dashboard navigation, and authentication */
+html { color-scheme: dark; }
+html[data-theme="light"] { color-scheme: light; background: #f4f6f5; }
+html[data-theme="light"] body { background: #f4f6f5 !important; color: #202722 !important; }
+html[data-theme="light"] .portfolio-page { background: linear-gradient(180deg, #f7f9f8, #edf1ef) !important; color: #202722 !important; }
+html[data-theme="light"] .portfolio-background-journey { background: linear-gradient(180deg, #f7f9f8, #edf1ef) !important; }
+html[data-theme="light"] .portfolio-section::before { background: linear-gradient(180deg, rgba(18,34,26,.025), transparent 35%, rgba(18,34,26,.025)); }
+html[data-theme="light"] .portfolio-page h1, html[data-theme="light"] .portfolio-page h2, html[data-theme="light"] .portfolio-page h3, html[data-theme="light"] .portfolio-page p, html[data-theme="light"] .portfolio-page li { color: #202722 !important; }
+html[data-theme="light"] .portfolio-page a:not(.btn) { color: #245d46; }
+html[data-theme="light"] .portfolio-page .section-eyebrow { color: #35634d; background: #e5eee9; border-color: #d3e2d9; }
+html[data-theme="light"] .dashboard-shell { background: #f1f4f2 !important; color: #202722 !important; }
+html[data-theme="light"] .dashboard-sidebar-panel { background: #fff !important; color: #202722 !important; border-color: #dce3df !important; }
+html[data-theme="light"] .dashboard-nav-item { color: #5c6961 !important; }
+html[data-theme="light"] .dashboard-nav-item:hover, html[data-theme="light"] .dashboard-nav-item.is-active { background: #e8efeb !important; color: #1c3327 !important; }
+html[data-theme="light"] .dashboard-topbar { background: rgba(255,255,255,.96) !important; border-color: #dce3df !important; color: #202722 !important; }
+html[data-theme="light"] .owner-dashboard-shell { background: #f1f4f2 !important; color: #202722 !important; }
+html[data-theme="light"] .owner-sidebar { background: #fff !important; color: #202722 !important; border-color: #dce3df !important; }
+html[data-theme="light"] .owner-sidebar a, html[data-theme="light"] .owner-sidebar button { color: #435149 !important; }
+html[data-theme="light"] .owner-sidebar a:hover, html[data-theme="light"] .owner-sidebar a.active { background: #e9f0ec !important; color: #183727 !important; }
+html[data-theme="light"] .owner-topbar, html[data-theme="light"] .owner-topbar-unified { background: rgba(255,255,255,.97) !important; border-color: #dce3df !important; color: #202722 !important; }
+html[data-theme="light"] .owner-topbar h2, html[data-theme="light"] .owner-topbar span { color: #26332b !important; }
+html[data-theme="light"] .owner-dashboard-content { color: #202722 !important; }
+html[data-theme="light"] .login-page { --auth-bg: #f1f4f7; --auth-card: rgba(255,255,255,.96); --auth-border: rgba(31,45,56,.13); --auth-text: #17212b; --auth-body: #485765; --auth-muted: #657482; --auth-dim: #a8b3bd; --auth-input: #f6f8fa; }
+html[data-theme="light"] .login-page::before { opacity: .24; }
+html[data-theme="light"] .settings-page { color: #202722; }
+html[data-theme="light"] .settings-card { background: #fff; border-color: #dce3df; box-shadow: 0 12px 32px rgba(30,48,38,.06); }
+html[data-theme="light"] .settings-card-heading p, html[data-theme="light"] .settings-page-heading p, html[data-theme="light"] .settings-help { color: #5d6962; }
+html[data-theme="light"] .settings-heading-icon { background: #edf4ef; border-color: #dae8de; color: #35664c; }
+html[data-theme="light"] .settings-theme-choice, html[data-theme="light"] .settings-account-grid > div { background: #f7f9f7; border-color: #dce3df; }
+html[data-theme="light"] .settings-account-grid strong { color: #202722; }
+html[data-theme="light"] .settings-theme-copy small, html[data-theme="light"] .settings-field > span, html[data-theme="light"] .settings-provider-copy small { color: #5d6962; }
+html[data-theme="light"] .settings-field input, html[data-theme="light"] .settings-field textarea { background: #fff; border-color: #ccd6cf; color: #202722; }
+html[data-theme="light"] .settings-provider-row { border-color: #dce3df; }
+html[data-theme="light"] .settings-secondary-button { background: #f4f7f5; border-color: #d2ddd5; color: #27352c; }
+
+@media (max-width: 640px) {
+  .settings-page-heading { align-items: flex-start; }
+  .settings-theme-options, .settings-account-grid, .settings-form-grid { grid-template-columns: 1fr; }
+  .settings-field-wide { grid-column: auto; }
+  .settings-provider-row { flex-wrap: wrap; }
+  .settings-provider-row .settings-secondary-button { margin-left: 3.2rem; }
+  .settings-form-actions { align-items: stretch; flex-direction: column; }
+  .settings-form-actions .settings-primary-button { align-self: flex-end; }
+}
+
+html[data-theme="light"] .hero-section { background: radial-gradient(circle at 10% 5%, rgba(73,159,127,.1), transparent 32%), linear-gradient(135deg, #f7faf8, #e9f0ec) !important; }
+html[data-theme="light"] .hero-copy, html[data-theme="light"] .about-portrait-card { background: rgba(255,255,255,.88) !important; border-color: #d9e3dc !important; box-shadow: 0 24px 60px rgba(27,54,38,.1) !important; color: #202722 !important; }
+html[data-theme="light"] .hero-kicker, html[data-theme="light"] .hero-chip { background: #edf4ef !important; border-color: #d8e5dc !important; color: #385c47 !important; }
+html[data-theme="light"] .hero-title, html[data-theme="light"] .hero-name, html[data-theme="light"] .hero-description { color: #202722 !important; }
+html[data-theme="light"] .hero-title-accent { color: #347653 !important; }
+html[data-theme="light"] .hero-secondary-btn { background: #fff !important; border-color: #d3ded6 !important; color: #26382d !important; }
+html[data-theme="light"] .about-panel, html[data-theme="light"] .contact-panel, html[data-theme="light"] .contact-info-card, html[data-theme="light"] .experience-card, html[data-theme="light"] .certificate-card, html[data-theme="light"] .service-card, html[data-theme="light"] .project-content-card, html[data-theme="light"] .project-visual-card { background: #fff !important; border-color: #dce5df !important; box-shadow: 0 18px 44px rgba(27,54,38,.07) !important; }
+html[data-theme="light"] .about-panel p, html[data-theme="light"] .service-card p, html[data-theme="light"] .project-content-card p { color: #4b5b51 !important; }
+html[data-theme="light"] .about-strength-card { background: #edf4ef !important; color: #293a30 !important; }
+html[data-theme="light"] .footerlist { color: #35463b !important; }
+
+/* Dashboard navigation needs its own contrast rules because Tailwind utilities
+   on its children set explicit foreground and surface colors. */
+html[data-theme="light"] .dashboard-sidebar-panel,
+html[data-theme="light"] .dashboard-sidebar-panel > div,
+html[data-theme="light"] .dashboard-sidebar-panel nav,
+html[data-theme="light"] .dashboard-sidebar-panel nav section,
+html[data-theme="light"] .dashboard-sidebar-panel nav > p,
+html[data-theme="light"] .dashboard-sidebar-panel > div:last-child { color: #26332b !important; }
+html[data-theme="light"] .dashboard-sidebar-panel .dashboard-nav-item,
+html[data-theme="light"] .dashboard-sidebar-panel .dashboard-nav-item > span:last-child,
+html[data-theme="light"] .dashboard-sidebar-panel .dashboard-nav-item > i { color: #435149 !important; }
+html[data-theme="light"] .dashboard-sidebar-panel .dashboard-nav-item.is-active,
+html[data-theme="light"] .dashboard-sidebar-panel .dashboard-nav-item.is-active > span:last-child { background-color: #e8efeb !important; color: #183727 !important; }
+html[data-theme="light"] .dashboard-sidebar-panel button:not(.dashboard-nav-item) { color: #34443a !important; }
+html[data-theme="light"] .dashboard-sidebar-panel button:hover { background-color: #edf3ef !important; }
+html[data-theme="light"] .dashboard-topbar { background: rgba(255,255,255,.98) !important; border-color: #dce3df !important; color: #26332b !important; }
+html[data-theme="light"] .dashboard-topbar :is(p, h1, h2, h3, strong, span, kbd, label) { color: #34443a !important; }
+html[data-theme="light"] .dashboard-topbar button,
+html[data-theme="light"] .dashboard-topbar label,
+html[data-theme="light"] .dashboard-topbar [role="dialog"] { background: #fff !important; border-color: #d9e1dc !important; color: #34443a !important; }
+html[data-theme="light"] .dashboard-topbar input { background: transparent !important; color: #202722 !important; }
+html[data-theme="light"] .dashboard-topbar [role="dialog"] :is(p, h1, h2, h3, h4, strong, span, button) { color: #34443a !important; }
+html[data-theme="light"] .dashboard-topbar button:hover { background-color: #edf3ef !important; }
 
 @media (max-width: 767px) {
 

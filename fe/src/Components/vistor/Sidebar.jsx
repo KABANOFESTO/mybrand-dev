@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { NavLink, useLocation } from 'react-router-dom';
 
-const VisitorSidebar = ({ items, isOpen, onClose }) => {
+const VisitorSidebar = ({ items, isOpen, onClose, onLogout, loggingOut }) => {
     const location = useLocation();
     const activeItem = items.find((item) => item.path === location.pathname);
 
@@ -95,6 +95,9 @@ const VisitorSidebar = ({ items, isOpen, onClose }) => {
                 <div className="border-t border-white/[0.06] bg-[#15171f] px-4 pb-4.5 pt-3.5">
                     <button
                         type="button"
+                        onClick={onLogout}
+                        disabled={loggingOut}
+                        aria-busy={loggingOut}
                         className="flex w-full items-center justify-between gap-2.5 rounded-lg border border-[#262a38] bg-[#181d2a] px-2.5 py-2.5
               font-mono text-[13px] text-[#e7e9f2] transition-colors duration-150
               hover:border-[#f2b84b]/30 hover:bg-[#1f2636] hover:text-[#f2b84b]
@@ -104,7 +107,7 @@ const VisitorSidebar = ({ items, isOpen, onClose }) => {
                             <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md border border-[#262a38] bg-[#15171f] text-sm text-[#f2b84b]">
                                 <i className="bi bi-box-arrow-right"></i>
                             </span>
-                            <span>logout()</span>
+                            <span>{loggingOut ? 'logging out…' : 'logout()'}</span>
                         </span>
                         <span
                             aria-hidden="true"
@@ -128,6 +131,8 @@ VisitorSidebar.propTypes = {
         })
     ).isRequired,
     onClose: PropTypes.func.isRequired,
+    onLogout: PropTypes.func.isRequired,
+    loggingOut: PropTypes.bool,
 };
 
 export default VisitorSidebar;

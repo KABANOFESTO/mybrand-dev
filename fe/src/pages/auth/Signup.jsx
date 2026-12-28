@@ -1,15 +1,17 @@
 import PropTypes from "prop-types";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "../../CSS/auth.css";
 import logo from "/home.png";
 import CodeBackdrop from "../../Components/auth/CodeBackdrop";
+import { apiRequest, roleHome } from "../../lib/api";
 
 const validateSignupForm = ({ fullName, email, password, confirmPassword }) => {
   if (!fullName.trim()) return "Please enter your full name.";
   if (!email.trim()) return "Please enter your email address.";
   if (!/\S+@\S+\.\S+/.test(email)) return "Please enter a valid email address.";
   if (!password) return "Please create a password.";
-  if (password.length < 6) return "Password must be at least 6 characters.";
+  if (password.length < 8) return "Password must be at least 8 characters.";
   if (!confirmPassword) return "Please confirm your password.";
   if (password !== confirmPassword) return "Passwords do not match.";
   return "";
@@ -75,6 +77,7 @@ const CornerSVG = () => (
 );
 
 function SignupPage() {
+  const navigate = useNavigate();
   const [formValues, setFormValues] = useState({
     fullName: "",
     email: "",
@@ -110,8 +113,17 @@ function SignupPage() {
     setLoading(true);
 
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1800));
-      alert(`Account created for ${formValues.fullName}`);
+      const session = await apiRequest("/auth/register", {
+        method: "POST",
+        body: JSON.stringify({
+          name: formValues.fullName.trim(),
+          email: formValues.email.trim(),
+          password: formValues.password,
+        }),
+      });
+      navigate(roleHome(session.user?.role), { replace: true });
+    } catch (requestError) {
+      setError(requestError.message || "Unable to create your account. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -260,7 +272,7 @@ function SignupPage() {
             </div>
           </div>
 
-          <p className="auth-helper-text">Use at least 6 characters with a mix of letters and numbers.</p>
+          <p className="auth-helper-text">Use at least 8 characters with a mix of letters and numbers.</p>
 
           <button type="submit" className="btn-login" disabled={loading}>
             {loading ? <span className="spinner" /> : null}

@@ -36,7 +36,7 @@ const SidebarLink = ({ item, onClose, nested = false }) => (
   </NavLink>
 );
 
-const OwnerSidebar = ({ items, isOpen, onClose, onLogout }) => {
+const OwnerSidebar = ({ items, isOpen, onClose, onLogout, loggingOut }) => {
   const location = useLocation();
   const activeItem = items.find((item) => item.path === location.pathname);
   const [expandedGroup, setExpandedGroup] = useState(() => activeItem?.group || null);
@@ -156,11 +156,13 @@ const OwnerSidebar = ({ items, isOpen, onClose, onLogout }) => {
           <button
             type="button"
             onClick={onLogout}
+            disabled={loggingOut}
+            aria-busy={loggingOut}
             className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] font-medium text-white
               transition-colors duration-150 hover:bg-white/10 ${focusRing}`}
           >
             <i className="bi bi-box-arrow-right w-5 flex-shrink-0 text-center text-[17px]" aria-hidden="true" />
-            <span>Log out</span>
+            <span>{loggingOut ? 'Logging out…' : 'Log out'}</span>
           </button>
         </div>
       </aside>
@@ -191,6 +193,7 @@ OwnerSidebar.propTypes = {
   ).isRequired,
   onClose: PropTypes.func.isRequired,
   onLogout: PropTypes.func,
+  loggingOut: PropTypes.bool,
 };
 
 export default OwnerSidebar;

@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { NavLink, useLocation } from 'react-router-dom';
 
-const RecruiterSidebar = ({ items, isOpen, onClose }) => {
+const RecruiterSidebar = ({ items, isOpen, onClose, onLogout, loggingOut }) => {
     const location = useLocation();
     const activeItem = items.find((item) => location.pathname.startsWith(item.path));
 
@@ -19,11 +19,12 @@ const RecruiterSidebar = ({ items, isOpen, onClose }) => {
                         {({ isActive }) => <span className={`dashboard-nav-item flex items-center gap-2.5 rounded-lg border-l-2 py-2.5 pl-5 pr-2.5 text-sm font-medium transition-colors ${isActive ? 'border-l-[#8fe3d1] bg-white/[0.10] text-white is-active' : 'border-l-transparent text-[#a7aaa8] hover:bg-white/[0.06] hover:text-white'}`}><span className={`w-2.5 font-mono text-[#8fe3d1] transition-all ${isActive ? 'translate-x-0 opacity-100' : '-translate-x-1 opacity-0'}`}>&gt;</span><span className={`flex h-7 w-7 items-center justify-center rounded-md border text-sm ${isActive ? 'border-[#8fe3d1]/35 text-[#8fe3d1]' : 'border-[#303331] bg-[#171918] text-[#a7aaa8]'}`}><i className={`bi ${item.icon}`} /></span><span className="flex-1">{item.label}</span></span>}
                     </NavLink>)}
                 </nav>
-                <div className="border-t border-white/[0.06] bg-[#15131e] p-4"><div className="rounded-xl border border-[#302c42] bg-[#1a1726] p-3"><p className="font-mono text-[10px] uppercase tracking-wider text-[#817a99]">Hiring workspace</p><p className="mt-1 text-xs leading-5 text-[#bcb6cc]">Candidate profile saved for review.</p></div></div>
+                <div className="border-t border-white/[0.06] bg-[#15131e] p-4"><button type="button" onClick={onLogout} disabled={loggingOut} aria-busy={loggingOut} className="flex w-full items-center gap-2 rounded-lg border border-[#302c42] bg-[#1a1726] px-3 py-2.5 text-sm text-[#d8d1ea] transition hover:bg-[#282238] disabled:cursor-wait disabled:opacity-60"><i className="bi bi-box-arrow-right" aria-hidden="true" />{loggingOut ? 'Logging out…' : 'Log out'}</button></div>
             </aside>
         </>
     );
 };
 
 RecruiterSidebar.propTypes = { isOpen: PropTypes.bool.isRequired, items: PropTypes.array.isRequired, onClose: PropTypes.func.isRequired };
+RecruiterSidebar.propTypes = { isOpen: PropTypes.bool.isRequired, items: PropTypes.array.isRequired, onClose: PropTypes.func.isRequired, onLogout: PropTypes.func.isRequired, loggingOut: PropTypes.bool };
 export default RecruiterSidebar;
