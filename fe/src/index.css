@@ -5062,3 +5062,20 @@ html[data-theme="dark"] .portfolio-theme-toggle:hover {
     display: none;
   }
 }
+
+/* Center the banner inside the viewport area below the fixed navigation. */
+.hero-section.body-section {
+  height: auto;
+  min-height: calc(100vh - 84px);
+  min-height: calc(100svh - 84px);
+  padding: clamp(1.25rem, 3vh, 2.5rem) 0;
+}
+
+@media (max-width: 767.98px) {
+  .hero-section.body-section {
+    min-height: calc(100vh - 76px);
+    min-height: calc(100svh - 76px);
+    display: flex;
+    padding: 1rem 0 1.5rem;
+  }
+}
