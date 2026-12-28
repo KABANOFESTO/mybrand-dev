@@ -18,6 +18,7 @@ import VisitorLayout from './pages/vistor/layout';
 import VisitorDashboard from './pages/vistor/dashboard';
 import RecruiterLayout from './pages/recruiter/layout';
 import RecruiterDashboard from './pages/recruiter/dashboard';
+import { ThemeProvider } from './contexts/ThemeContext';
 
 const MAINTENANCE_MODE = false;
 
@@ -99,7 +100,8 @@ function App() {
     }
 
     return (
-        <Router>
+        <ThemeProvider>
+          <Router>
             <Layout>
                 <Routes>
                     <Route path="/" element={<Home />} />
@@ -115,7 +117,7 @@ function App() {
                         <Route path="activity" element={<VisitorDashboard section="activity" />} />
                         <Route path="plan" element={<VisitorDashboard section="plan" />} />
                         <Route path="billing" element={<VisitorDashboard section="billing" />} />
-                        <Route path="settings" element={<VisitorDashboard section="settings" />} />
+                        <Route path="settings" element={<OwnerProfilePage />} />
                     </Route>
                     <Route path="/owner" element={<OwnerLayout />}>
                         <Route path="overview" element={<OwnerOverview />} />
@@ -137,6 +139,7 @@ function App() {
                         <Route index element={<Navigate to="overview" replace />} />
                         <Route path="overview" element={<RecruiterDashboard section="overview" />} />
                         <Route path="profile" element={<RecruiterDashboard section="profile" />} />
+                        <Route path="settings" element={<OwnerProfilePage />} />
                         <Route path="projects" element={<RecruiterDashboard section="projects" />} />
                         <Route path="certificates" element={<RecruiterDashboard section="certificates" />} />
                         <Route path="skills" element={<RecruiterDashboard section="skills" />} />
@@ -145,7 +148,8 @@ function App() {
                     </Route>
                 </Routes>
             </Layout>
-        </Router>
+          </Router>
+        </ThemeProvider>
     );
 }
 

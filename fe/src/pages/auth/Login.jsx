@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "../../CSS/auth.css";
 import logo from "/home.png";
 import CodeBackdrop from "../../Components/auth/CodeBackdrop";
+import { apiRequest, roleHome } from "../../lib/api";
 
 const SOCIAL_PROVIDERS = [
   { id: "google", label: "Google" },
@@ -87,6 +89,7 @@ const CornerSVG = () => (
 );
 
 function LoginPage() {
+  const navigate = useNavigate();
   const [formValues, setFormValues] = useState({
     email: "",
     password: "",
@@ -119,15 +122,27 @@ function LoginPage() {
     setLoading(true);
 
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1800));
-      alert(`Logged in as ${formValues.email}`);
+      const session = await apiRequest("/auth/login", {
+        method: "POST",
+        body: JSON.stringify({ email: formValues.email.trim(), password: formValues.password }),
+      });
+      navigate(roleHome(session.user?.role), { replace: true });
+    } catch (requestError) {
+      setError(requestError.message || "Unable to sign in. Please try again.");
     } finally {
       setLoading(false);
     }
   };
 
-  const handleSocialLogin = (providerLabel) => {
-    alert(`Redirecting to ${providerLabel} OAuth...`);
+  const handleSocialLogin = (providerId, providerLabel) => {
+    const providerUrl = providerId === "google"
+      ? import.meta.env.VITE_GOOGLE_OAUTH_URL
+      : import.meta.env.VITE_FACEBOOK_OAUTH_URL;
+    if (!providerUrl) {
+      setError(`${providerLabel} sign-in is not configured for this application yet.`);
+      return;
+    }
+    window.location.assign(providerUrl);
   };
 
   return (
@@ -243,7 +258,7 @@ function LoginPage() {
               key={provider.id}
               type="button"
               className="btn-social"
-              onClick={() => handleSocialLogin(provider.label)}
+              onClick={() => handleSocialLogin(provider.id, provider.label)}
             >
               {SOCIAL_ICONS[provider.id]}
               {provider.label}

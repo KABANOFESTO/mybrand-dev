@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import VisitorNavbar from '../../Components/vistor/Navbar';
 import VisitorSidebar from '../../Components/vistor/Sidebar';
+import { useLogout } from '../../hooks/useLogout';
 
 const visitorMenu = [
 	{
@@ -72,6 +73,7 @@ const visitorMenu = [
 const VisitorLayout = () => {
 	const location = useLocation();
 	const [sidebarOpen, setSidebarOpen] = useState(false);
+	const { logout, loggingOut } = useLogout();
 	const activeItem = useMemo(
 		() => visitorMenu.find((item) => location.pathname.startsWith(item.path)) || visitorMenu[0],
 		[location.pathname]
@@ -79,7 +81,7 @@ const VisitorLayout = () => {
 
 	return (
 		<div className="dashboard-shell flex min-h-screen bg-[#101211]">
-			<VisitorSidebar items={visitorMenu} isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+				<VisitorSidebar items={visitorMenu} isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} onLogout={logout} loggingOut={loggingOut} />
 			<div className="flex min-w-0 flex-1 flex-col">
 				<VisitorNavbar
 					activeItem={activeItem}
