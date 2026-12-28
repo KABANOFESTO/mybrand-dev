@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import logo from '../assets/images/ninja.png';
 import { Link as ScrollLink } from 'react-scroll';
+import { useTheme } from '../contexts/ThemeContext';
 
 const navItems = [
     { label: 'Projects', target: 'achievement' },
@@ -11,6 +12,9 @@ const navItems = [
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
+    const { theme, setTheme } = useTheme();
+    const nextTheme = theme === 'dark' ? 'light' : 'dark';
+    const nextThemeLabel = nextTheme === 'light' ? 'white' : 'black';
 
     const closeNavbar = () => setIsOpen(false);
     const toggleNavbar = () => setIsOpen((current) => !current);
@@ -26,8 +30,19 @@ const Navbar = () => {
                     onClick={closeNavbar}
                 >
                     <img className="logoNav" src={logo} alt="Kabano Festo logo" />
-                    <span>Festo.dev</span>
+                    <span className={`portfolio-brand-name ${theme === 'light' ? 'is-light' : 'is-dark'}`}>Festo.dev</span>
                 </ScrollLink>
+
+                <button
+                    type="button"
+                    className="portfolio-theme-toggle portfolio-theme-toggle-mobile"
+                    onClick={() => setTheme(nextTheme)}
+                    aria-label={`Switch to ${nextThemeLabel} theme`}
+                    aria-pressed={theme === 'light'}
+                    title={`Switch to ${nextThemeLabel} theme`}
+                >
+                    <i className={`bi ${theme === 'dark' ? 'bi-sun-fill' : 'bi-moon-stars-fill'}`} aria-hidden="true" />
+                </button>
 
                 <button
                     className={`navbar-toggler portfolio-toggler ${isOpen ? '' : 'collapsed'}`}
@@ -61,6 +76,18 @@ const Navbar = () => {
                                 </ScrollLink>
                             </li>
                         ))}
+                        <li className="nav-item d-none d-lg-block">
+                            <button
+                                type="button"
+                                className="portfolio-theme-toggle"
+                                onClick={() => setTheme(nextTheme)}
+                                aria-label={`Switch to ${nextThemeLabel} theme`}
+                                aria-pressed={theme === 'light'}
+                                title={`Switch to ${nextThemeLabel} theme`}
+                            >
+                                <i className={`bi ${theme === 'dark' ? 'bi-sun-fill' : 'bi-moon-stars-fill'}`} aria-hidden="true" />
+                            </button>
+                        </li>
                         <li className="nav-item">
                             <div className="nav-pill-group">
                                 <a href="/resume.pdf" download="Kabano-Festo-Resume" className="nav-btn nav-btn-resume">
